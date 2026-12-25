@@ -3,7 +3,6 @@
  "short_name": "RD-4",
  "description": "Drum machine poliritmica a quattro manopole",
  "lang": "it",
- "id": "./",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

@@ -82,6 +82,10 @@ docs/                    manuale e schermate
 
 Il service worker cerca prima la versione in rete e usa la copia salvata solo se la rete manca o è lenta. Per un aggiornamento basta caricare i file nuovi. Se aggiungi o rinomini dei file, aggiorna in `sw.js` l'elenco `FILES` e il numero in `CACHE`.
 
+## Più app sullo stesso dominio
+
+In `manifest.webmanifest` manca di proposito il campo `id`: così il browser usa l'indirizzo di avvio, diverso per ogni repository. Un `id` come `"./"` vale invece la radice del dominio, uguale per tutte le app pubblicate sotto lo stesso `github.io`, e Chrome le scambia per la stessa app.
+
 ## Dati e privacy
 
 Ritmi, memorie e preferenze restano nel dispositivo, nella memoria del browser. L'app non invia dati e non contiene strumenti di tracciamento. Se cancelli l'app o i dati del sito, perdi anche le memorie.

@@ -1,5 +1,5 @@
 // Prima la rete, poi la cache: gli aggiornamenti arrivano subito, offline funziona lo stesso.
-const CACHE='s33m-rd4-v1';
+const CACHE='s33m-rd4-v2';
 const FILES=['./','index.html','manifest.webmanifest','fonts/familjen-grotesk.woff2','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('s33m-rd4-')&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
